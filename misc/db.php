@@ -1,25 +1,19 @@
 <?php
-    #Uncomment someone's credentials if you need to access the site.
-    #Follow the format of the variables.
 
-    #Paulo's SQL's Credentials
-    #$db_server = "localhost:3306";
-    #$db_user = "root";
-    #$db_pass = 'paulo';
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+// Database credentials
+$db_server = "localhost:3307";
+$db_user = "root";
+$db_pass = "";
+$db_name = "shop";
 
-    $db_server = "localhost:3307";
-    $db_user = "root";
-    $db_pass = "";
+$conn = mysqli_connect($db_server, $db_user, $db_pass, $db_name);
 
-    #Keep this intact.
-    $db_name = "shop";
+if (!$conn) {
+    die("Database connection failed: " . mysqli_connect_error());
+}
 
-    #Keep this empty
-    $conn = "";
-
-    try {
-        $conn = mysqli_connect($db_server, $db_user, $db_pass, $db_name);
-    } catch (mysqli_sql_exception $e) {
-        $e = addslashes(str_replace(array("\r", "\n"), ' ', $e->getMessage()));
-
-    }
+mysqli_set_charset($conn, "utf8mb4");
+?>

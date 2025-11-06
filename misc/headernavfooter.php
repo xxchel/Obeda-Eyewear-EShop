@@ -1,26 +1,27 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
+// ---------------------------------------------------------
+// This file only handles UI elements (navbar + footer).
+// Session initialization is now handled in db.php
+// ---------------------------------------------------------
 
 function navbarcall()
 {
-    //Checks if user is logged in:
-    if (!isset($_SESSION['user_id']))
-    {
+    // Ensure session exists (should already be started in db.php)
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    // Check if user is logged in
+    if (!isset($_SESSION['user_id'])) {
         $logSignHTML = <<<HTML
             <li><a class="dropdown-item" href="#" id="loginButton">Login</a></li>
             <li><a class="dropdown-item" href="#" id="registerButton">Register</a></li>
         HTML;
-        $cartHTML = <<<HTML
-        HTML;
-    }
-    else
-    {
-        $name = $_SESSION['user_name'];
+        $cartHTML = ""; // Empty cart placeholder
+    } else {
+        $name = htmlspecialchars($_SESSION['user_name']); // prevent XSS
         $logSignHTML = <<<HTML
-            <li><p class=" dropdown-item fw-bold">Hi, $name!</p></li>
+            <li><p class="dropdown-item fw-bold">Hi, $name!</p></li>
             <hr>
             <li><a class="dropdown-item" href="#" id="logoutButton">Logout</a></li>
         HTML;
@@ -78,11 +79,9 @@ function navbarcall()
 
 function footer()
 {
-    $html = <<<HTML
-            <footer class="mt-auto bg-black text-center py-2 text-secondary small">
-                © 2025 Weyewear | Designed for demo purposes
-            </footer>
+    echo <<<HTML
+        <footer class="mt-auto bg-black text-center py-2 text-secondary small">
+            © 2025 WEyewear | Designed for demo purposes
+        </footer>
     HTML;
-
-    echo $html;
 }
